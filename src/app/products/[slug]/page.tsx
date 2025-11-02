@@ -7,7 +7,7 @@ import Footer1 from "@/app/components/Footer1";
 import CustomButton from "@/app/components/Button";
 import RepeatedFooter from "@/app/components/RepeatedFooter";
 import { products } from "@/app/data/productsData";
-import { useRouter} from "next/router";
+import { useRouter} from "next/navigation";
 import { use } from "react";
 
 
@@ -15,6 +15,7 @@ import { use } from "react";
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const product = products.find((p) => p.slug === slug);
+  const router = useRouter()
 
   if (!product) return notFound();
 
@@ -24,20 +25,25 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
     <>
       <Navbar />
 
+     
       <main className="max-w-6xl mx-auto px-6 py-16 flex flex-col gap-24">
-      
+      <button type="button" className="self-start tracking-[16px]" onClick={() => router.back()}>
+        Go Back
+      </button>
+
         {/* Top Section */}
         <div className="flex flex-col lg:flex-row items-center gap-16">
-          {/* Left - Image */}
-          <div className="bg-[#F1F1F1] p-10 w-full lg:w-1/2 rounded-xl">
-            <Image
+            {/* Left - Image */}
+            <div className="bg-[#F1F1F1] p-10 w-full lg:w-1/2 rounded-xl flex items-center justify-center">
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
+              <Image
               src={product.mainImage}
               alt={product.name}
-              width={500}
-              height={500}
+              fill
               className="object-contain"
-            />
-          </div>
+              />
+            </div>
+            </div>
 
           {/* Right - Details */}
           <div className="flex flex-col text-center lg:text-left max-w-md space-y-6">
@@ -53,6 +59,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
             <p className="text-lg font-semibold tracking-wide">
               $ {product.price.toLocaleString()}
             </p>
+            
             <CustomButton
               text="Add to Cart"
               backgroundcolor="#D87D4A"
@@ -109,13 +116,15 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
             </div>
           </div>
           <div className="lg:w-1/2">
-            <Image
-              src={product.gallery.third}
-              alt={`${product.name} gallery image 3`}
-              width={635}
-              height={592}
-              className="w-full h-auto object-cover rounded-lg"
-            />
+            <div className="w-full h-48 sm:h-56 lg:h-[592px] overflow-hidden rounded-lg relative">
+              <Image
+                src={product.gallery.third}
+                alt={`${product.name} gallery image 3`}
+                fill
+                className="object-cover w-full h-full"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
           </div>
         </div>
       </main>
