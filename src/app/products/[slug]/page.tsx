@@ -9,6 +9,8 @@ import RepeatedFooter from "@/app/components/RepeatedFooter";
 import { products } from "@/app/data/productsData";
 import { useRouter} from "next/navigation";
 import { use } from "react";
+import { useState } from "react";
+import { useCart } from "@/app/context/CartContext";
 
 
 
@@ -17,8 +19,24 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   const product = products.find((p) => p.slug === slug);
   const router = useRouter()
 
+  const { addToCart } = useCart();
+
+  const [quantity, setQuantity] = useState(1);
+
   if (!product) return notFound();
 
+  const handleAdd = () => setQuantity(q => q + 1);
+  const handleSubtract = () => setQuantity(q => (q > 1 ? q - 1 : 1));
+
+  const handleAddToCart = () => {
+    addToCart({
+      slug: product.slug,
+      name: product.name,
+      price: product.price,
+      image: product.mainImage,
+      quantity,
+    });
+  };
 
 
   return (
@@ -27,7 +45,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
      
       <main className="max-w-6xl mx-auto px-6 py-16 flex flex-col gap-24">
-      <button type="button" className="self-start tracking-[16px]" onClick={() => router.back()}>
+      <button type="button" className="self-start " onClick={() => router.back()}>
         Go Back
       </button>
 
@@ -59,13 +77,21 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
             <p className="text-lg font-semibold tracking-wide">
               $ {product.price.toLocaleString()}
             </p>
+
+             <div className="flex items-center gap-4">
+            <div className="flex items-center bg-gray-100 px-3 py-2 rounded">
+              <button onClick={handleSubtract} className="px-2">-</button>
+              <span className="px-4">{quantity}</span>
+              <button onClick={handleAdd} className="px-2">+</button>
+            </div>
             
             <CustomButton
               text="Add to Cart"
               backgroundcolor="#D87D4A"
               hovercolor="#fbaf85"
-              onClick={() => {}}
+              onClick={handleAddToCart}
             />
+          </div>
           </div>
         </div>
 

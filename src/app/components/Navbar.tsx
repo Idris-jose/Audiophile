@@ -1,10 +1,18 @@
 import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
-
+import { useCart } from "@/app/context/CartContext";
+import { useState } from "react";
+import CartModal from "./CartModal";
 export default function Navbar() {
   const navItems = ["HOME", "HEADPHONES", "SPEAKERS", "EARPHONES"];
 
+   const { cart } = useCart();
+  const [showCart, setShowCart] = useState(false);
+
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
+    <>
     <nav className="w-full bg-[#0E0E0E] text-white h-20 flex items-center px-8 border-b border-gray-800">
       <div className="font-extrabold text-xl tracking-wide">audiophile</div>
 
@@ -24,7 +32,17 @@ export default function Navbar() {
         })}
       </div>
 
-      <ShoppingCart className="text-white cursor-pointer" size={22} />
+    <button onClick={() => setShowCart(true)} className="relative">
+        <ShoppingCart className="w-6 h-6 text-white hover:text-[#D87D4A] transition-colors" />
+        {totalItems > 0 && (
+          <span className="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full px-2">
+            {totalItems}
+          </span>
+        )}
+      </button>
     </nav>
+     {showCart && <CartModal onClose={() => setShowCart(false)} />}
+
+     </>
   );
 }
