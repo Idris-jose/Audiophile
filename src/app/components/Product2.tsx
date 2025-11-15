@@ -18,8 +18,8 @@ export default function Product2({
   slug: string;
 }) {
   return (
-    <main className="min-h-screen flex items-center justify-center">
-      <div className="flex flex-col lg:flex-row items-center justify-between w-full gap-16">
+    <main className="min-h-screen mt-5 flex items-center justify-center">
+      <div className="flex flex-col-reverse lg:flex-row items-center justify-between w-full gap-16">
         {/* Text content first */}
         <div className="flex flex-col text-center lg:text-left max-w-md">
           <p className="text-[14px] tracking-[10px] text-gray-400 uppercase mb-4">

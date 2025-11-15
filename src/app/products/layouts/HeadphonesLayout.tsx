@@ -11,7 +11,7 @@ import Product1 from '@/app/components/Product1';
 import Product2 from '@/app/components/Product2';
 export default function HeadphonesLayout() {
   return (
-    <>
+    <section className=''>
     <section className=" bg-[#0E0E0E] text-white ">
       <div className="max-w-6xl mx-auto px-6 lg:px-18 xl:px-32">
     
@@ -53,6 +53,6 @@ export default function HeadphonesLayout() {
     <Footer1/>
     <Footer/>
    
-    </>
+    </section>
   );
 }

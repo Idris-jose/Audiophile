@@ -4,7 +4,7 @@ import CustomButton from "../components/Button";
 
 export default function Product1({firsttext,secondtext,thirdtext,fourthtext,image,slug}:{firsttext?:string,secondtext:string,thirdtext:string,fourthtext:string,image:string,slug:string}){
     return(
-        <main className="min-h-screen flex items-center justify-center">
+        <main className="min-h-screen  mt-5 flex items-center justify-center">
                     <div className="flex flex-col lg:flex-row items-center justify-between w-full gap-16">
 
                       {/* Left image */}
