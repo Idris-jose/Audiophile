@@ -16,21 +16,21 @@ export default function Navbar() {
     <nav className="w-full bg-[#0E0E0E] text-white h-20 flex items-center px-8 border-b border-gray-800">
       <div className="font-extrabold text-xl tracking-wide">audiophile</div>
 
-      <div className="flex-1 flex justify-center space-x-10">
-        {navItems.map((item) => {
-          const path = item === "HOME" ? "/Home" : `/products/categories/${item.toLowerCase()}`;
+     <div className="hidden lg:flex flex-1 justify-center space-x-10">
+  {navItems.map((item) => {
+    const path = item === "HOME" ? "/" : `/products/categories/${item.toLowerCase()}`;
 
-          return (
-            <Link
-              key={item}
-              href={path}
-              className="text-[13px] font-light uppercase tracking-[2px] hover:text-[#D87D4A] transition-colors"
-            >
-              {item}
-            </Link>
-          );
-        })}
-      </div>
+    return (
+      <Link
+        key={item}
+        href={path}
+        className="text-[13px] font-light uppercase tracking-[2px] hover:text-[#D87D4A] transition-colors"
+      >
+        {item}
+      </Link>
+    );
+  })}
+</div>
 
     <button onClick={() => setShowCart(true)} className="relative">
         <ShoppingCart className="w-6 h-6 text-white hover:text-[#D87D4A] transition-colors" />
